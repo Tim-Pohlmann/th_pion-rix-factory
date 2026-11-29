@@ -23,6 +23,8 @@ jobs:
       # rix-agent.yml. The run fails while that directory is missing.
       factory-repo: ${{ github.repository }}
       agent: claude
+      model: claude-opus-4-8
+      effort: high
       agent-api-key-env: CLAUDE_CODE_OAUTH_TOKEN
     secrets:
       read-token: ${{ secrets.RIX_READ_TOKEN }}
