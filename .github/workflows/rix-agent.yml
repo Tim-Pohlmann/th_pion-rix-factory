@@ -10,7 +10,7 @@ on:
         required: false
 jobs:
   rix:
-    uses: Tim-Pohlmann/rix/.github/workflows/agent.yml@v0
+    uses: Tim-Pohlmann/rix/.github/workflows/agent.yml@edge
     with:
       # Any repo read-token reaches; the PR only opens where write-token can push.
       repo: Tim-Pohlmann/${{ inputs.repo || github.event.repository.name }}
