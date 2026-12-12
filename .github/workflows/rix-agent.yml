@@ -12,7 +12,7 @@ jobs:
   rix:
     uses: Tim-Pohlmann/rix/.github/workflows/agent.yml@edge
     with:
-      # Any repo read-token reaches; the PR only opens where write-token can push.
+      # Any repo read-token reaches; the PR only opens where the write app can push.
       repo: Tim-Pohlmann/${{ inputs.repo || github.event.repository.name }}
       prompt: ${{ inputs.prompt }}
       # Copies this repo's .rix/agent-home into the runner's home before the agent starts. The run
@@ -22,5 +22,6 @@ jobs:
       agent-api-key-env: CLAUDE_CODE_OAUTH_TOKEN
     secrets:
       read-token: ${{ secrets.RIX_READ_TOKEN }}
-      write-token: ${{ secrets.RIX_WRITE_TOKEN }}
+      app-id: ${{ secrets.RIX_WRITE_APP_ID }}
+      private-key: ${{ secrets.RIX_WRITE_APP_PRIVATE_KEY }}
       agent-api-key: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
